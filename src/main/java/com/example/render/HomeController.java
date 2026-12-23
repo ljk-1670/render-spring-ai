@@ -4,7 +4,9 @@ import java.util.List;
 import java.util.concurrent.ThreadLocalRandom;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
-import org.springframework.web.bind.annotation.GetMapping;
+import jakarta.servlet.http.HttpServletRequest;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RequestMethod;
 import org.springframework.web.bind.annotation.RequestParam;
 
 @Controller
@@ -34,11 +36,18 @@ public class HomeController {
         new Meal("분식", "잔치국수", 6500, false, "따뜻한 멸치 육수와 소면으로 깔끔하게 한 끼.")
     );
 
-    @GetMapping("/")
+    private final LunchAi ai;
+    private static final List<String> MOODS = List.of("든든한 한 끼", "가벼운 점심", "따뜻한 국물", "바쁜 날의 빠른 식사");
+
+    public HomeController(LunchAi ai) { this.ai = ai; }
+
+    @RequestMapping(path = "/", method = {RequestMethod.GET, RequestMethod.POST})
     public String home(@RequestParam(defaultValue = "전체") String category,
                        @RequestParam(defaultValue = "0") int budget,
                        @RequestParam(defaultValue = "false") boolean mild,
-                       @RequestParam(defaultValue = "") String previous, Model model) {
+                       @RequestParam(defaultValue = "") String previous,
+                       @RequestParam(defaultValue = "") String mood,
+                       HttpServletRequest request, Model model) {
         var choices = MENU.stream()
             .filter(m -> category.equals("전체") || category.equals(m.category()))
             .filter(m -> budget == 0 || m.price() <= budget)
@@ -50,7 +59,28 @@ public class HomeController {
         model.addAttribute("budget", budget);
         model.addAttribute("mild", mild);
         model.addAttribute("count", choices.size());
-        model.addAttribute("meal", pool.isEmpty() ? null : pool.get(ThreadLocalRandom.current().nextInt(pool.size())));
+        String preference = MOODS.contains(mood) ? mood : MOODS.getFirst();
+        model.addAttribute("moods", MOODS);
+        model.addAttribute("mood", preference);
+        model.addAttribute("enabled", ai.enabled());
+        Meal meal = pool.isEmpty() ? null : pool.get(ThreadLocalRandom.current().nextInt(pool.size()));
+        if (meal != null && "POST".equals(request.getMethod()) && ai.enabled()) {
+            try {
+                var pick = ai.recommend(pool.stream().map(Meal::name).toList(), preference);
+                if (pick != null) {
+                    meal = pool.stream().filter(m -> m.name().equals(pick.menu())).findFirst().orElseThrow();
+                    model.addAttribute("reason", pick.reason());
+                } else {
+                    model.addAttribute("notice", "AI 요청이 많아 일반 추천을 보여드려요. 10초 후 다시 시도해 주세요.");
+                }
+            } catch (InterruptedException ex) {
+                Thread.currentThread().interrupt();
+                model.addAttribute("notice", "AI 연결이 중단되어 일반 추천을 보여드려요.");
+            } catch (java.io.IOException | RuntimeException ex) {
+                model.addAttribute("notice", "AI 응답을 받지 못해 일반 추천을 보여드려요.");
+            }
+        }
+        model.addAttribute("meal", meal);
         return "home";
     }
 }

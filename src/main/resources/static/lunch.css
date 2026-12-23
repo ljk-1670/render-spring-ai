@@ -45,3 +45,9 @@ footer { font-size:.875rem; text-align:center; padding:24px 0 }
 select { height:48px; line-height:normal; font-weight:400 }
 select { appearance:none; background:linear-gradient(45deg,transparent 50%,#223c2c 50%) right 15px center/6px 6px no-repeat,linear-gradient(135deg,#223c2c 50%,transparent 50%) right 9px center/6px 6px no-repeat,#fffef9; padding-right:22px }
 select { line-height:24px; padding-block:10px; font-family:"Noto Sans CJK KR",sans-serif }
+.mood { display:block; margin:12px 0 }
+.actions { display:flex; gap:10px }
+.actions button { margin:12px 0 22px; font-size:1rem }
+.ai { color:#223c2c; background:#ffda76 }
+.ai:hover { background:#ffc841 }
+.notice { margin:0 0 14px; font-weight:bold }
