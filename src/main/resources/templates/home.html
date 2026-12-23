@@ -1,16 +1,62 @@
 <!doctype html>
-<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<html lang="ko" xmlns:th="http://www.thymeleaf.org">
 <head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title th:text="${message}">Render</title>
-    <style>
-        body { margin: 0; min-height: 100svh; display: grid; place-items: center;
-               background: #091412; color: #75f4cd; font-family: system-ui, sans-serif; }
-        h1 { margin: 0; font-size: clamp(2rem, 10vw, 7rem); letter-spacing: -0.06em; }
-    </style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>점심 한 끼 | 오늘의 메뉴 추천</title>
+  <link rel="stylesheet" href="/lunch.css">
 </head>
 <body>
-    <main><h1 th:text="${message}">Welcome</h1></main>
+<main>
+  <header><b>✳ 점심 한 끼</b><span>LUNCH CLUB</span></header>
+  <h1>오늘 점심 뭐 먹지?</h1>
+  <form action="/" method="get">
+    <div class="filters">
+      <label>음식 종류
+        <select name="category">
+          <option value="전체">전체</option>
+          <option th:each="item : ${categories}" th:value="${item}" th:text="${item}" th:selected="${item == category}"></option>
+        </select>
+      </label>
+      <label>1인 예산
+        <select name="budget">
+          <option value="0">제한 없음</option>
+          <option value="8000" th:selected="${budget == 8000}">8,000원 이하</option>
+          <option value="10000" th:selected="${budget == 10000}">10,000원 이하</option>
+          <option value="15000" th:selected="${budget == 15000}">15,000원 이하</option>
+        </select>
+      </label>
+      <label class="check"><input type="checkbox" name="mild" value="true" th:checked="${mild}">매운 메뉴 제외</label>
+    </div>
+    <button type="submit">점심 메뉴 뽑기 <span aria-hidden="true">↻</span></button>
+    <section th:if="${meal != null}" id="result">
+      <input type="hidden" name="previous" th:value="${meal.name}">
+      <div class="ticket"><b>TODAY'S PICK</b><span th:text="|후보 ${count}개|"></span></div>
+      <div class="dish">
+        <svg aria-hidden="true" viewBox="0 0 200 180" fill="none" stroke="#27331f" stroke-width="4" stroke-linecap="round">
+          <circle cx="100" cy="90" r="84" fill="#ffcf57" stroke="none"/>
+          <path d="M57 69L26 21M68 67L46 14"/>
+          <path d="M29 86Q26 61 52 60Q59 38 84 47Q98 28 116 46Q141 37 148 63Q174 62 171 86Z" fill="#fffdf1"/>
+          <path d="M76 62l5 4m21-12 4 5m17 7 7-2"/>
+          <path d="M72 136v15h56v-15" fill="#fffdf1"/>
+          <path d="M21 83H179Q167 144 100 144T21 83Z" fill="#ff7045"/>
+          <path d="M79 103v5m42-5v5m-30 7q9 12 18 0"/>
+          <path d="M60 112h8m64 0h8" stroke="#ffe3ac" stroke-width="7"/>
+          <path d="M165 18v24m-12-12h24M16 51v13m-6-7h12"/>
+        </svg>
+        <div>
+          <small th:text="|${meal.category} · ${meal.spicy ? '매콤한 맛' : '순한 맛'}|"></small>
+          <h2 th:text="${meal.name}"></h2>
+          <strong th:text="|예상 ${#numbers.formatInteger(meal.price, 1, 'COMMA')}원|"></strong>
+          <p th:text="${meal.note}"></p>
+        </div>
+      </div>
+      <a th:if="${count > 1}" th:href="@{/(category=${category},budget=${budget},mild=${mild},previous=${meal.name})}">같은 조건으로 다시 뽑기 ↻</a>
+      <p th:if="${count == 1}">조건에 맞는 메뉴가 하나예요. 다른 메뉴를 보려면 조건을 바꿔 주세요.</p>
+    </section>
+    <section th:unless="${meal != null}">조건에 맞는 메뉴가 없어요. <a href="/">조건 초기화</a></section>
+  </form>
+  <footer>가격과 매운 정도는 식당에 따라 달라질 수 있어요.</footer>
+</main>
 </body>
 </html>

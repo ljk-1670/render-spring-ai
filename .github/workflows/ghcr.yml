@@ -37,7 +37,7 @@ jobs:
           id=$(docker run -d -e PORT=10000 -p 127.0.0.1:10000:10000 "$IMAGE:sha-$GITHUB_SHA")
           trap 'docker rm -f "$id"' EXIT
           for attempt in {1..30}; do
-            if curl -fs --max-time 3 http://127.0.0.1:10000/ | grep -Fq '<h1>hello render!</h1>'; then
+            if curl -fs --max-time 3 http://127.0.0.1:10000/ | grep -Fq '<section id="result">'; then
               exit 0
             fi
             sleep 2

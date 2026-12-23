@@ -1,0 +1,47 @@
+* { box-sizing:border-box }
+body {
+  margin:0; background:#fff9e9; color:#223c2c;
+  font:16px/1.55 system-ui,sans-serif; word-break:keep-all;
+  background-image:linear-gradient(#e9b5551c 1px,transparent 1px),linear-gradient(90deg,#e9b5551c 1px,transparent 1px);
+  background-size:34px 34px;
+}
+main { width:min(680px,92%); margin:clamp(18px,6vh,70px) auto }
+header,.ticket,.dish,.check { display:flex; align-items:center; justify-content:space-between }
+header { border-bottom:2px solid; padding-bottom:14px }
+header b { font-size:1.25rem }
+header span,.ticket { font:bold .875rem monospace; letter-spacing:.08em }
+h1 { font-size:clamp(2rem,7vw,3.5rem); text-align:center; margin:28px 0; letter-spacing:-.07em }
+.filters { display:grid; grid-template-columns:1fr 1fr auto; gap:16px; align-items:end }
+label { font-weight:bold; font-size:.95rem }
+select,button,a { font:inherit; color:inherit; min-height:48px; cursor:pointer }
+select,button,section { border:2px solid #223c2c; border-radius:14px; background:#fffef9; width:100% }
+select { margin-top:6px; display:block; padding:0 8px }
+.check { gap:6px; justify-content:start }
+input { accent-color:#164e34; width:20px; height:20px }
+button { font-size:1.18rem; font-weight:800; background:#185439; color:white; margin:16px 0 24px; padding:12px }
+button:hover { background:#103d29 }
+button span { margin-left:8px }
+section { padding:clamp(16px,4vw,30px); box-shadow:5px 6px #223c2c; border-radius:24px }
+.ticket { border-bottom:2px dashed #cbc9b7; padding-bottom:16px }
+.ticket b { color:#ad3915 }
+.dish { justify-content:start; gap:6%; padding:24px 0 }
+svg { width:33%; flex:none }
+small { font-size:.95rem; font-weight:bold }
+h2 { margin:4px 0; font-size:clamp(1.8rem,5vw,2.65rem); line-height:1.25; letter-spacing:-.05em }
+strong { color:#a53312 }
+p { margin:10px 0 0; color:#465848 }
+a { display:grid; place-items:center; border-radius:10px; font-weight:bold; background:#ffda76; text-decoration:none }
+a:hover { background:#ffc841 }
+:focus-visible { outline:3px solid #b4330d; outline-offset:3px }
+footer { font-size:.875rem; text-align:center; padding:24px 0 }
+@media(max-width:560px) {
+  .filters { grid-template-columns:1fr 1fr; gap:4px 10px }
+  .check { grid-column:1/-1 }
+  button { margin-top:0 }
+  .dish { flex-direction:column; text-align:center; padding:14px 0 20px }
+  svg { width:130px; margin-bottom:6px }
+  select { font-size:.875rem; padding:0 4px }
+}
+select { height:48px; line-height:normal; font-weight:400 }
+select { appearance:none; background:linear-gradient(45deg,transparent 50%,#223c2c 50%) right 15px center/6px 6px no-repeat,linear-gradient(135deg,#223c2c 50%,transparent 50%) right 9px center/6px 6px no-repeat,#fffef9; padding-right:22px }
+select { line-height:24px; padding-block:10px; font-family:"Noto Sans CJK KR",sans-serif }

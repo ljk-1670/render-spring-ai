@@ -1,6 +1,6 @@
 # render-spring-ai
 
-Spring Boot 4.2.1, Java 21, Gradle Groovy DSL, Spring MVC와 Thymeleaf로 만든 예제입니다. GET / 요청을 받으면 HomeController가 Model에 담은 메시지를 home.html에서 렌더링합니다.
+Spring Boot 4.2.1, Java 21, Gradle Groovy DSL, Spring MVC와 Thymeleaf로 만든 예제입니다. GET / 요청을 받으면 HomeController가 Model에 담은 점심 메뉴를 home.html에서 렌더링합니다.
 
 ## Render 배포
 
@@ -17,4 +17,4 @@ docker build -t render-spring-ai .
 docker run --rm -p 8080:8080 render-spring-ai
 ```
 
-브라우저에서 http://localhost:8080/ 을 열면 **hello render!**가 표시됩니다.
+브라우저에서 http://localhost:8080/ 을 열면 점심 메뉴를 추천합니다. 음식 종류, 1인 예산, 매운맛 제외 여부를 고른 뒤 다시 뽑을 수 있습니다. 가격은 예시입니다.
